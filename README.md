@@ -1,10 +1,10 @@
 ﻿# CC26 Crash & Diagnostic Logger
 
-Lightweight diagnostic & crash-dump logger for **Cricket Captain 2026** (cc26-studio-mod).
+Plug-and-play diagnostic & crash logger for **Cricket Captain 2026** (cc26-studio-mod).
 
-## What It Logs
-- **cc26_logs/diag_trace.log**: Records DLL_PROCESS_ATTACH, SDL2_orig.dll forwarding, exe_base address, any hook creation/enable failures, and crash summaries.
-- **cc26_logs/last_crash.txt**: Captures fatal exceptions (ACCESS_VIOLATION, DIVIDE_BY_ZERO, ILLEGAL_INSTRUCTION, STACK_OVERFLOW) with ip, exe_rva, target address, and active simulation state (sim_active, op, scr, year, day).
-
-## Collecting Logs (For Users)
-Run **collect_logs.cmd** inside your Cricket Captain 2026 folder to package cc26_logs/diag_trace.log and cc26_logs/last_crash.txt into cc26_crash_report.zip so you can attach it to a GitHub issue.
+## Quick Start (Copy, Paste & Start Game)
+1. Download **cc26-crash-logger-v1.0.0.zip** from the [Releases](https://github.com/yogeshsidher/cc26-crash-logger/releases/tag/v1.0.0) page.
+2. Extract it into your **Cricket Captain 2026** folder (next to CricketCaptain.exe).
+3. Double-click **mod setup.cmd** (safely renames SDL2.dll -> SDL2_orig.dll and installs the logger).
+4. Start **Cricket Captain 2026** and reproduce the issue/crash.
+5. Double-click **collect_logs.cmd** to generate **cc26_crash_report.zip**, then upload it in [GitHub Issues](https://github.com/yogeshsidher/cc26-crash-logger/issues).
