@@ -12,5 +12,5 @@ Auto-closing background diagnostic & crash logger for **Cricket Captain 2026** (
    - cc26_logs/diag_trace.log (DLL attach, exe_base, hook errors)
    - cc26_logs/last_crash.txt (Vectored Exception Handler crash details)
    - cc26_logs/windows_crash_event.txt (Windows Event Viewer ID 1000/1001 crash event)
-   saves them in the **cc26_logs** folder (and bundles **cc26_crash_report.zip**), and closes itself automatically.
-6. **Send the cc26_logs folder** (zip it or upload cc26_crash_report.zip) in [GitHub Issues](https://github.com/yogeshsidher/cc26-crash-logger/issues).
+   zips them to **cc26_logs/cc26_crash_report.zip**, and closes itself automatically.
+6. **Send cc26_logs/cc26_crash_report.zip** (or the whole cc26_logs folder) in [GitHub Issues](https://github.com/yogeshsidher/cc26-crash-logger/issues).

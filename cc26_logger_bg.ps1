@@ -20,7 +20,7 @@ try {
     $diagLog = Join-Path $logDir "diag_trace.log"
     $crashLog = Join-Path $logDir "last_crash.txt"
     $winEvtLog = Join-Path $logDir "windows_crash_event.txt"
-    $outZip = Join-Path $GameDir "cc26_crash_report.zip"
+    $outZip = Join-Path $logDir "cc26_crash_report.zip"
     $startTime = Get-Date
 
     function Write-Env($line) {
@@ -105,7 +105,7 @@ try {
         Write-Env "No Windows Application crash events found for this session."
     }
 
-    # Package all available logs into cc26_crash_report.zip
+    # Package all available logs into cc26_logs\cc26_crash_report.zip
     $filesToZip = @()
     foreach ($f in @($envLog, $diagLog, $crashLog, $winEvtLog)) {
         if (Test-Path $f) {
@@ -113,8 +113,29 @@ try {
         }
     }
     if ($filesToZip.Count -gt 0) {
-        if (Test-Path $outZip) { Remove-Item $outZip -Force }
-        Compress-Archive -Path $filesToZip -DestinationPath $outZip -Force
+        try {
+            Add-Type -AssemblyName System.IO.Compression
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $tmpZip = Join-Path $env:TEMP ("cc26_crash_report_" + [guid]::NewGuid().ToString("N") + ".zip")
+            $fsOut = [System.IO.File]::Open($tmpZip, [System.IO.FileMode]::Create, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+            $zip = New-Object System.IO.Compression.ZipArchive($fsOut, [System.IO.Compression.ZipArchiveMode]::Create, $false)
+            foreach ($src in $filesToZip) {
+                $entryName = [System.IO.Path]::GetFileName($src)
+                $entry = $zip.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+                $inStream = [System.IO.File]::Open($src, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+                $outStream = $entry.Open()
+                $inStream.CopyTo($outStream)
+                $outStream.Dispose()
+                $inStream.Dispose()
+            }
+            $zip.Dispose()
+            $fsOut.Dispose()
+            if (Test-Path $outZip) { Remove-Item $outZip -Force }
+            Move-Item -Path $tmpZip -Destination $outZip -Force
+            Write-Env ("Created zip: " + $outZip)
+        } catch {
+            Write-Env ("Zip failed: " + $_.Exception.Message)
+        }
     }
 }
 finally {
